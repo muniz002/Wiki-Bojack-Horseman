@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre · BoJack Horseman Wiki</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .page-hero {
+      padding: 7rem 2rem 4rem;
+      background: linear-gradient(180deg, rgba(26,58,92,0.3) 0%, transparent 100%);
+      text-align: center;
+    }
+    .page-hero-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .page-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    /* ── About layout ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    /* ── Photo card ── */
+    .photo-card {
+      position: sticky;
+      top: 80px;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+      transition: filter 0.4s;
+    }
+
+    .photo-frame:hover img {
+      filter: grayscale(0%) contrast(1);
+    }
+
+    /* Placeholder quando não tem foto */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .photo-placeholder-icon {
+      width: 80px;
+      height: 80px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-placeholder-icon svg {
+      width: 36px;
+      height: 36px;
+      stroke: var(--text-dim);
+      fill: none;
+    }
+
+    .photo-placeholder span {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--text-dim);
+    }
+
+    .photo-caption {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-left: 2px solid var(--gold);
+      background: rgba(244,196,48,0.04);
+    }
+
+    .photo-caption-name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      margin-bottom: 0.2rem;
+    }
+
+    .photo-caption-role {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Bio ── */
+    .bio-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .bio-intro {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      line-height: 1.7;
+      color: var(--cream);
+      font-style: italic;
+    }
+
+    .bio-text {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--text-dim);
+    }
+
+    .bio-text p + p { margin-top: 1em; }
+
+    /* Skills */
+    .skills-section { 
+      background: var(--dark);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+
+    .skills-label {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.35em 0.9em;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      transition: all 0.2s;
+    }
+
+    .skill-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(244,196,48,0.05);
+    }
+
+    /* ── Divider ── */
+    .about-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.5rem 0;
+    }
+
+    /* ── Contact ── */
+    .contact-block {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold);
+    }
+
+    .contact-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-field label {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+    }
+
+    .form-field input,
+    .form-field textarea {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 0.75em 1em;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-color: var(--gold);
+      background: rgba(244,196,48,0.03);
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: var(--text-dim);
+      opacity: 0.5;
+    }
+
+    .form-submit {
+      align-self: flex-start;
+    }
+
+    /* Social links */
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .social-link {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .social-link:hover { color: var(--gold); }
+
+    .social-link svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+    }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .form-success.show { display: block; }
+
+    .form-success-icon {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .form-success p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--text-dim);
+    }
+
+    /* How it was built */
+    .built-section {
+      background: var(--dark);
+      border: 1px solid var(--border);
+      padding: 2rem 2.5rem;
+    }
+
+    .built-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+
+    .built-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .stack-item {
+      background: var(--darker);
+      padding: 1rem 1.2rem;
+    }
+
+    .stack-item-label {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .stack-item-value {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--cream);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">
+      <a href="../index.html" style="color:var(--gold);text-decoration:none">Bo<span style="color:var(--cream)">Jack</span> Wiki</a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Início</a></li>
+      <li><a href="characters.html">Personagens</a></li>
+      <li><a href="episodes.html">Episódios</a></li>
+      <li><a href="gallery.html">Galeria</a></li>
+      <li><a href="pages/about.html">Sobre</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-label">04 · Wiki</div>
+    <h1 class="page-hero-title">Sobre</h1>
+  </div>
+
+  <section class="section" style="padding-top: 2rem;">
+    <div class="about-grid">
+
+      <!-- Coluna esquerda: foto -->
+      <div class="photo-card fade-in">
+        <div class="photo-frame">
+         <img src="../img/foto muniz.jpeg" alt="Foto do criador">
+          <div class="photo-placeholder">
+            <div class="photo-placeholder-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <span>ADICIONE SUA FOTO</span>
+          </div>
+        </div>
+
+        <div class="photo-caption">
+          <div class="photo-caption-name">Muniz Orleans</div>
+          <div class="photo-caption-role">Desenvolvedor Front-end · Fã de Bojack</div>
+        </div>
+      </div>
+
+      <!-- Coluna direita: bio + contato -->
+      <div class="bio-block">
+
+        <!-- Introdução -->
+        <p class="bio-intro fade-in">
+          Olá! Sou Muniz Orleans, desenvolvedor front-end, criando meu primeiro projeto para o github e apaixonado por séries que não têm medo de falar sobre coisas difíceis.
+        </p>
+
+        <!-- Bio -->
+        <div class="bio-text fade-in">
+          <p>
+            Este projeto nasceu do meu amor por BoJack Horseman e da vontade de colocar em prática habilidades de HTML, CSS e JavaScript puro. A ideia foi criar algo com identidade visual forte — inspirado no estilo noir e hollywoodiano da série — sem depender de frameworks.
+          </p>
+          <p>
+            Atualmente estou Cursando Ciência da Computação na Unip , com foco em front-end / UI / etc. Este é meu primeiro projeto do meu portfólio pessoal.
+          </p>
+          <p>
+            Comecei o curso em 2026 e, desde então, tenho me dedicado a aprender e aprimorar minhas habilidades em desenvolvimento web. Este projeto da wiki de BoJack Horseman é uma forma de aplicar o que aprendi e criar algo que os fãs da série possam apreciar.
+          </p>
+        </div>
+
+        <!-- Skills -->
+        <div class="skills-section fade-in">
+          <div class="skills-label">TECNOLOGIAS USADAS</div>
+          <div class="skills-list">
+            <span class="skill-pill">HTML5</span>
+            <span class="skill-pill">CSS3</span>
+            <span class="skill-pill">JavaScript</span>
+            <span class="skill-pill">GitHub Pages</span>
+            <span class="skill-pill">Google Fonts</span>
+            <span class="skill-pill">Intersection Observer API</span>
+          </div>
+        </div>
+
+        <div class="about-divider"></div>
+
+        <!-- Como foi feito -->
+        <div class="built-section fade-in">
+          <div class="built-title">Como foi feito</div>
+          <div class="built-stack">
+            <div class="stack-item">
+              <div class="stack-item-label">FRAMEWORK</div>
+              <div class="stack-item-value">Nenhum — JS puro</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-item-label">HOSPEDAGEM</div>
+              <div class="stack-item-value">GitHub Pages</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-item-label">FONTES</div>
+              <div class="stack-item-value">Bebas Neue, Playfair, IBM Plex Mono</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-item-label">TEMA</div>
+              <div class="stack-item-value">Noir / Hollywoo</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-item-label">DADOS</div>
+              <div class="stack-item-value">data.js local</div>
+            </div>
+            <div class="stack-item">
+              <div class="stack-item-label">ANIMAÇÕES</div>
+              <div class="stack-item-value">CSS + Intersection Observer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-divider"></div>
+
+        <!-- Contato -->
+        <div class="contact-block fade-in">
+          <div class="contact-title">Contato</div>
+          <p class="contact-subtitle">Tem alguma dúvida, sugestão ou só quer trocar ideia sobre a série?</p>
+
+          <div class="contact-form" id="contact-form">
+            <div class="form-row">
+              <div class="form-field">
+                <label>NOME</label>
+                <input type="text" id="f-name" placeholder="Seu nome">
+              </div>
+              <div class="form-field">
+                <label>E-MAIL</label>
+                <input type="email" id="f-email" placeholder="seu@email.com">
+              </div>
+            </div>
+            <div class="form-field">
+              <label>ASSUNTO</label>
+              <input type="text" id="f-subject" placeholder="Ex: Sugestão de personagem">
+            </div>
+            <div class="form-field">
+              <label>MENSAGEM</label>
+              <textarea id="f-message" rows="5" placeholder="Escreva sua mensagem..."></textarea>
+            </div>
+            <div class="form-submit">
+              <button class="btn btn-primary" onclick="handleSubmit()">ENVIAR MENSAGEM</button>
+            </div>
+          </div>
+
+          <div class="form-success" id="form-success">
+            <div class="form-success-icon">✓</div>
+            <p>Mensagem enviada! Entrarei em contato em breve.</p>
+          </div>
+
+          <!-- Links sociais — substitua pelos seus -->
+          <div class="social-links">
+            <a href="https://github.com/seuusuario" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" stroke-width="1.5">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+              </svg>
+              GITHUB
+            </a>
+            <a href="https://linkedin.com/in/seuusuario" target="_blank" class="social-link">
+              <svg viewBox="0 0 24 24" stroke-width="1.5">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+              LINKEDIN
+            </a>
+            <a href="mailto:seu@email.com" class="social-link">
+              <svg viewBox="0 0 24 24" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              E-MAIL
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">BoJack Horseman Wiki</div>
+    <p>Wiki não-oficial criada como projeto de portfólio.</p>
+    <p>BoJack Horseman é propriedade da Netflix e Tornante Company.</p>
+  </footer>
+
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+  <script>
+    function handleSubmit() {
+      const name    = document.getElementById('f-name').value.trim();
+      const email   = document.getElementById('f-email').value.trim();
+      const message = document.getElementById('f-message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Por favor, preencha pelo menos nome, e-mail e mensagem.');
+        return;
+      }
+
+      // Aqui você pode integrar com Formspree, EmailJS, etc.
+      // Por enquanto simula o envio:
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').classList.add('show');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Episódios · BoJack Horseman Wiki</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .page-hero {
+      padding: 7rem 2rem 4rem;
+      background: linear-gradient(180deg, rgba(26,58,92,0.3) 0%, transparent 100%);
+      text-align: center;
+    }
+    .page-hero-label { font-family:var(--font-display); font-size:0.8rem; letter-spacing:0.4em; color:var(--gold); margin-bottom:0.8rem; }
+    .page-hero-title { font-family:var(--font-display); font-size:clamp(3rem,8vw,6rem); letter-spacing:0.06em; color:var(--cream); line-height:1; }
+    .page-hero-desc { font-family:var(--font-serif); font-style:italic; color:var(--text-dim); margin-top:1rem; }
+
+    .seasons-nav {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 3rem;
+    }
+    .season-nav-btn {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.15em;
+      padding: 0.5em 1.2em;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 48px;
+    }
+    .season-nav-btn:hover,
+    .season-nav-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(244,196,48,0.06);
+    }
+
+    .season-block {
+      display: none;
+      animation: fadeUp 0.4s ease both;
+    }
+    .season-block.active { display: block; }
+
+    .season-block-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .season-big-num {
+      font-family: var(--font-display);
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.15;
+      line-height: 1;
+    }
+    .season-info h2 {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+    }
+    .season-info p {
+      font-size: 0.83rem;
+      color: var(--text-dim);
+      margin-top: 0.5rem;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+    .season-badges {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      padding: 0.25em 0.8em;
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+
+    .episodes-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .episodes-table th {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .episodes-table td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid rgba(244,196,48,0.07);
+      vertical-align: top;
+    }
+    .episodes-table tr:hover td { background: rgba(26,58,92,0.18); }
+    .ep-num {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      color: var(--gold);
+      opacity: 0.5;
+      width: 60px;
+    }
+    .ep-title {
+      font-family: var(--font-mono);
+      font-size: 0.87rem;
+      color: var(--cream);
+    }
+    .ep-star {
+      color: var(--gold);
+      font-size: 0.75rem;
+      margin-left: 0.5rem;
+    }
+    .ep-dir {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><a href="../index.html" style="color:var(--gold);text-decoration:none">Bo<span style="color:var(--cream)">Jack</span> Wiki</a></div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Início</a></li>
+      <li><a href="characters.html">Personagens</a></li>
+      <li><a href="episodes.html">Episódios</a></li>
+      <li><a href="gallery.html">Galeria</a></li>
+      <li><a href="about.html">Sobre</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-label">02 · Wiki</div>
+    <h1 class="page-hero-title">Episódios</h1>
+    <p class="page-hero-desc">6 temporadas · 77 episódios · 2014–2019</p>
+  </div>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="seasons-nav" id="seasons-nav"></div>
+    <div id="seasons-content"></div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">BoJack Horseman Wiki</div>
+    <p>Wiki não-oficial criada como projeto de portfólio.</p>
+  </footer>
+
+  <script src="../data.js"></script>
+  <script>
+  // Episode data per season
+  const EPISODES = {
+    1: [
+      { n:"E01", t:"BoJack Horseman: The BoJack Horseman Story, Chapter One", star:false },
+      { n:"E02", t:"The BoJack Horseman Show", star:false },
+      { n:"E03", t:"Prickly-Muffin", star:false },
+      { n:"E04", t:"MBECs", star:false },
+      { n:"E05", t:"Live Fast, Diane Nguyen", star:false },
+      { n:"E06", t:"Our A-Story Is a 'D' Story", star:false },
+      { n:"E07", t:"Say Anything", star:false },
+      { n:"E08", t:"The Telescope", star:true },
+      { n:"E09", t:"Horse Majeure", star:false },
+      { n:"E10", t:"One Trick Pony", star:false },
+      { n:"E11", t:"Downer Ending", star:true },
+      { n:"E12", t:"Later", star:false },
+    ],
+    2: [
+      { n:"E01", t:"Brand New Couch", star:false },
+      { n:"E02", t:"Yesterdayland", star:false },
+      { n:"E03", t:"Still Broken", star:false },
+      { n:"E04", t:"After the Party", star:false },
+      { n:"E05", t:"Chickens", star:false },
+      { n:"E06", t:"Higher Love", star:false },
+      { n:"E07", t:"Hank After Dark", star:false },
+      { n:"E08", t:"Let's Find Out", star:true },
+      { n:"E09", t:"The Shot", star:false },
+      { n:"E10", t:"Yes And", star:false },
+      { n:"E11", t:"Escape from L.A.", star:true },
+      { n:"E12", t:"Out to Sea", star:false },
+    ],
+    3: [
+      { n:"E01", t:"Start Spreading the News", star:false },
+      { n:"E02", t:"The BoJack Horseman Show", star:false },
+      { n:"E03", t:"BoJack Kills", star:false },
+      { n:"E04", t:"Fish Out of Water", star:true },
+      { n:"E05", t:"Love And/Or Marriage", star:false },
+      { n:"E06", t:"Brrap Brrap Pew Pew", star:false },
+      { n:"E07", t:"Stop the Presses", star:false },
+      { n:"E08", t:"Old Acquaintance", star:false },
+      { n:"E09", t:"Best Thing That Ever Happened", star:false },
+      { n:"E10", t:"It's You", star:false },
+      { n:"E11", t:"That's Too Much, Man!", star:true },
+      { n:"E12", t:"That Went Well", star:false },
+    ],
+    4: [
+      { n:"E01", t:"See Mr. Peanutbutter Run", star:false },
+      { n:"E02", t:"The Old Sugarman Place", star:false },
+      { n:"E03", t:"Hooray! Todd Episode!", star:false },
+      { n:"E04", t:"Commence Fracking", star:false },
+      { n:"E05", t:"Thoughts and Prayers", star:false },
+      { n:"E06", t:"Stupid Piece of Sh*t", star:true },
+      { n:"E07", t:"Underground", star:false },
+      { n:"E08", t:"The Judge", star:false },
+      { n:"E09", t:"Ruthie", star:false },
+      { n:"E10", t:"lovin that cali lifestyle!!", star:false },
+      { n:"E11", t:"Time's Arrow", star:true },
+      { n:"E12", t:"What Time Is It Right Now", star:false },
+    ],
+    5: [
+      { n:"E01", t:"The Light Bulb Scene", star:false },
+      { n:"E02", t:"The Dog Days Are Over", star:false },
+      { n:"E03", t:"Planned Obsolescence", star:false },
+      { n:"E04", t:"BoJack the Feminist", star:false },
+      { n:"E05", t:"The Amelia Earhart Story", star:false },
+      { n:"E06", t:"Free Churro", star:true },
+      { n:"E07", t:"INT. SUB", star:true },
+      { n:"E08", t:"Mr. Peanutbutter's Boos", star:false },
+      { n:"E09", t:"Ancient History", star:false },
+      { n:"E10", t:"Head in the Clouds", star:false },
+      { n:"E11", t:"The Stopped Show", star:false },
+      { n:"E12", t:"The Showstopper", star:false },
+    ],
+    6: [
+      { n:"E01", t:"A Horse Walks into a Rehab", star:false },
+      { n:"E02", t:"The New Client", star:false },
+      { n:"E03", t:"Feel-Good Story", star:false },
+      { n:"E04", t:"Surprise!", star:false },
+      { n:"E05", t:"A Little Uneven, Is All", star:false },
+      { n:"E06", t:"The Kidney Stays in the Picture", star:false },
+      { n:"E07", t:"The Face of Depression", star:false },
+      { n:"E08", t:"A Quick One, While He's Away", star:false },
+      { n:"E09", t:"Intermediate Scene Study w/ BoJack Horseman", star:false },
+      { n:"E10", t:"Good Damage", star:true },
+      { n:"E11", t:"Sunk Cost and All That", star:false },
+      { n:"E12", t:"Can I Go Now?", star:false },
+      { n:"E13", t:"The Horny Unicorn", star:false },
+      { n:"E14", t:"Xerox of a Xerox", star:false },
+      { n:"E15", t:"The View from Halfway Down", star:true },
+      { n:"E16", t:"Nice While It Lasted", star:false },
+    ],
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.getElementById('seasons-nav');
+    const content = document.getElementById('seasons-content');
+
+    WIKI_DATA.seasons.forEach((s, i) => {
+      // Nav button
+      const btn = document.createElement('button');
+      btn.className = 'season-nav-btn' + (i === 0 ? ' active' : '');
+      btn.textContent = `T${s.number.toString().padStart(2,'0')}`;
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.season-nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.season-block').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`season-${s.number}`).classList.add('active');
+      });
+      nav.appendChild(btn);
+
+      // Season block
+      const eps = EPISODES[s.number] || [];
+      const block = document.createElement('div');
+      block.className = 'season-block' + (i === 0 ? ' active' : '');
+      block.id = `season-${s.number}`;
+      block.innerHTML = `
+        <div class="season-block-header">
+          <div class="season-big-num">0${s.number}</div>
+          <div class="season-info">
+            <h2>Temporada ${s.number}</h2>
+            <p>${s.synopsis}</p>
+            <div class="season-badges">
+              <span class="badge">${s.year}</span>
+              <span class="badge">${s.episodes} episódios</span>
+              <span class="badge">★ ${s.highlight}</span>
+            </div>
+          </div>
+        </div>
+        <table class="episodes-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Título</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${eps.map(e => `
+              <tr>
+                <td class="ep-num">T${s.number.toString().padStart(2,'0')}${e.n}</td>
+                <td class="ep-title">${e.t}${e.star ? '<span class="ep-star">★</span>' : ''}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+      content.appendChild(block);
+    });
+  });
+  </script>
+</body>
+</html>

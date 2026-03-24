@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personagens · BoJack Horseman Wiki</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .page-hero {
+      padding: 7rem 2rem 4rem;
+      background: linear-gradient(180deg, rgba(26,58,92,0.3) 0%, transparent 100%);
+      text-align: center;
+    }
+    .page-hero-label {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .page-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6rem);
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .page-hero-desc {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--text-dim);
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      padding: 0.4em 1.2em;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(244,196,48,0.06);
+    }
+    .char-count {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .char-count span { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo"><a href="../index.html" style="color:var(--gold);text-decoration:none">Bo<span style="color:var(--cream)">Jack</span> Wiki</a></div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Início</a></li>
+      <li><a href="characters.html">Personagens</a></li>
+      <li><a href="episodes.html">Episódios</a></li>
+      <li><a href="gallery.html">Galeria</a></li>
+      <li><a href="about.html">Sobre</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-label">01 · Wiki</div>
+    <h1 class="page-hero-title">Personagens</h1>
+    <p class="page-hero-desc">Os habitantes de Hollywoo e seus muitos traumas</p>
+  </div>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="filter-bar" id="filter-bar"></div>
+    <div class="char-count" id="char-count"></div>
+    <div id="characters-grid" class="characters-grid"></div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">BoJack Horseman Wiki</div>
+    <p>Wiki não-oficial criada como projeto de portfólio.</p>
+  </footer>
+
+  <script src="../data.js"></script>
+  <script src="../script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('characters-grid');
+      const countEl = document.getElementById('char-count');
+      const filterBar = document.getElementById('filter-bar');
+
+      function updateCount(n) {
+        countEl.innerHTML = `Exibindo <span>${n}</span> personagem${n !== 1 ? 's' : ''}`;
+      }
+
+      // Build filters from unique statuses
+      const statuses = ['Todos', ...new Set(WIKI_DATA.characters.map(c => c.status))];
+      statuses.forEach(s => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-btn' + (s === 'Todos' ? ' active' : '');
+        btn.textContent = s;
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filtered = s === 'Todos' ? WIKI_DATA.characters : WIKI_DATA.characters.filter(c => c.status === s);
+          renderFiltered(filtered);
+        });
+        filterBar.appendChild(btn);
+      });
+
+      function renderFiltered(chars) {
+        grid.innerHTML = chars.map(c => `
+          <div class="character-card fade-in">
+            <div class="char-status">${c.status} · T${c.seasons}</div>
+            <div class="char-name">${c.name}</div>
+            <div class="char-actor">voz: ${c.actor}</div>
+            <p class="char-desc">${c.description}</p>
+            <div class="char-tags">${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            <div class="char-seasons">T ${c.seasons}</div>
+          </div>
+        `).join('');
+        updateCount(chars.length);
+        // Re-trigger animations
+        setTimeout(() => {
+          document.querySelectorAll('.fade-in').forEach(el => {
+            el.classList.add('visible');
+          });
+        }, 50);
+      }
+
+      renderFiltered(WIKI_DATA.characters);
+    });
+  </script>
+</body>
+</html>

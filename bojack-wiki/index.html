@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BoJack Horseman Wiki</title>
+  <meta name="description" content="Wiki não-oficial de BoJack Horseman — personagens, episódios e galeria da série da Netflix.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">Bo<span>Jack</span> Wiki</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Início</a></li>
+      <li><a href="pages/characters.html">Personagens</a></li>
+      <li><a href="pages/episodes.html">Episódios</a></li>
+      <li><a href="pages/gallery.html">Galeria</a></li>
+      <li><a href="pages/about.html">Sobre</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Wiki Não-Oficial · Série 2014–2019</div>
+      <h1 class="hero-title">
+        Bo<span class="gold">Jack</span><br>Horseman
+      </h1>
+      <p class="hero-subtitle">
+        "No grande panorama do universo, somos partículas que um dia serão esquecidas. Então não importa o que fizemos no passado ou de como seremos lembrados no futuro, o que importa é o agora, este momento espetacular que estamos compartilhando."
+      </p>
+      <div class="hero-cta">
+        <a href="pages/characters.html" class="btn btn-primary">Personagens</a>
+        <a href="pages/episodes.html" class="btn btn-secondary">Episódios</a>
+      </div>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote-banner">
+    <p class="quote-text">
+      "It gets easier. Every day it gets a little easier. But you gotta do it every day — that's the hard part."
+    </p>
+    <div class="quote-author">Jogging Baboon · T02E01</div>
+  </div>
+
+  <!-- Characters Preview -->
+  <section class="section">
+    <div class="section-header fade-in">
+      <span class="section-number">01</span>
+      <h2 class="section-title">Personagens</h2>
+      <div class="section-line"></div>
+      <a href="pages/characters.html" class="btn btn-secondary" style="font-size:0.75rem;padding:0.5em 1.2em;white-space:nowrap">Ver todos →</a>
+    </div>
+    <div id="characters-grid" class="characters-grid"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Episodes Preview -->
+  <section class="section">
+    <div class="section-header fade-in">
+      <span class="section-number">02</span>
+      <h2 class="section-title">Temporadas</h2>
+      <div class="section-line"></div>
+      <a href="pages/episodes.html" class="btn btn-secondary" style="font-size:0.75rem;padding:0.5em 1.2em;white-space:nowrap">Ver todas →</a>
+    </div>
+    <div id="seasons-list" class="seasons-list"></div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Gallery Preview -->
+  <section class="section">
+    <div class="section-header fade-in">
+      <span class="section-number">03</span>
+      <h2 class="section-title">Galeria</h2>
+      <div class="section-line"></div>
+      <a href="pages/gallery.html" class="btn btn-secondary" style="font-size:0.75rem;padding:0.5em 1.2em;white-space:nowrap">Ver galeria →</a>
+    </div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-logo">BoJack Horseman Wiki</div>
+    <p>Wiki não-oficial criada como projeto de portfólio.</p>
+    <p>BoJack Horseman é propriedade da Netflix e Tornante Company.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+  <!-- Audio de fundo -->
+  <audio id="bg-audio" loop>
+  <source src="assets/audio/background.mp3" type="audio/mpeg">
+  </audio>
+
+  <button id="audio-btn" onclick="toggleAudio()">♪ SOM OFF</button>
+
+  <style>
+    #audio-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 500;
+      background: rgba(13,27,42,0.85);
+      border: 1px solid rgba(244,196,48,0.35);
+      color: var(--gold);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      padding: 0.6em 1.2em;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    #audio-btn:hover {
+      background: rgba(244,196,48,0.1);
+      border-color: var(--gold);
+    }
+    #audio-btn.playing {
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+  </style>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const btn   = document.getElementById('audio-btn');
+    let playing  = false;
+
+    audio.volume = 0.35;
+
+    function toggleAudio() {
+      if (playing) {
+        audio.pause();
+        btn.textContent = '♪ SOM OFF';
+        btn.classList.remove('playing');
+      } else {
+        audio.play().catch(() => {});
+        btn.textContent = '♪ SOM ON';
+        btn.classList.add('playing');
+      }
+      playing = !playing;
+    }
+  </script>
+</body>
+</html>
